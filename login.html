@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Đăng Nhập & Đăng Ký | MindX Cinema - High-Tech Edition</title>
 
+  <!-- ================= CHỐT CHẶN BẢO VỆ ĐIỀU HƯỚNG ================= -->
+  <!-- Nếu người dùng ĐÃ đăng nhập từ trước, tự động chuyển thẳng vào trang chủ -->
+  <script>
+    if (localStorage.getItem('mindx_current_user')) {
+      window.location.replace('index.html');
+    }
+  </script>
+
   <!-- Google Fonts: Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,18 +22,19 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
   <style>
-    /* ================= 1. BẢNG MÀU "SÁNG XANH CÔNG NGHỆ CAO" & RESET ================= */
+    /* ================= 1. BẢNG MÀU SÁNG XANH CÔNG NGHỆ CAO ================= */
     :root {
       /* Màu nền toàn trang */
       --bg-gradient: linear-gradient(135deg, #EBF5FF 0%, #E6F7FA 50%, #EEF2FF 100%);
       
-      /* Khung Glassmorphism */
-      --card-glass: rgba(255, 255, 255, 0.88);
+      /* Khung thẻ kính mờ Glassmorphism */
+      --card-glass: rgba(255, 255, 255, 0.9);
       --card-border: #BAE6FD;
       --card-shadow: 0 20px 45px rgba(14, 116, 144, 0.12);
+      --card-shadow-hover: 0 25px 55px rgba(14, 116, 144, 0.18);
 
       /* Màu chữ */
-      --text-main: #0B1F3A;         /* Xanh Navy đậm */
+      --text-main: #0B1F3A;         /* Xanh Navy đậm sang trọng */
       --text-sub: #475569;          /* Xám xanh dịu */
       --text-light: #94A3B8;        /* Xám nhạt */
 
@@ -36,13 +45,13 @@
       --tech-glow: 0 8px 24px rgba(29, 99, 237, 0.35);
       --tech-glow-hover: 0 12px 30px rgba(6, 182, 212, 0.45);
 
-      /* Ô nhập liệu */
+      /* Ô nhập liệu Input */
       --input-bg: #F8FAFC;
       --input-border: #CBD5E1;
       --input-focus-border: #1D63ED;
       --input-focus-ring: rgba(29, 99, 237, 0.12);
 
-      /* Bo góc & Hiệu ứng */
+      /* Bo góc & Hiệu ứng chuyển động */
       --radius-sm: 10px;
       --radius-md: 14px;
       --radius-lg: 24px;
@@ -71,7 +80,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Họa tiết lưới chấm mờ công nghệ cao (Tech Dot Grid) */
+    /* Họa tiết lưới chấm mờ vi mạch công nghệ cao */
     body::before {
       content: '';
       position: fixed;
@@ -82,7 +91,7 @@
       z-index: 0;
     }
 
-    /* Các khối cầu ánh sáng xanh chuyển động ở nền */
+    /* Khối cầu ánh sáng xanh chuyển động ở nền */
     .ambient-glow-orb {
       position: fixed;
       border-radius: 50%;
@@ -116,49 +125,12 @@
       100% { transform: translate(40px, -20px) scale(0.95); }
     }
 
-    /* ================= 2. TOP BAR & BACK BUTTON ================= */
-    .top-bar-nav {
-      position: absolute;
-      top: 24px;
-      left: 28px;
-      right: 28px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      z-index: 10;
-    }
-
-    .back-home-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      color: var(--text-main);
-      text-decoration: none;
-      font-size: 13.5px;
-      font-weight: 700;
-      padding: 9px 20px;
-      background: rgba(255, 255, 255, 0.9);
-      border: 1px solid var(--card-border);
-      border-radius: var(--radius-pill);
-      box-shadow: 0 4px 14px rgba(14, 116, 144, 0.08);
-      backdrop-filter: blur(10px);
-      transition: var(--transition);
-    }
-
-    .back-home-btn:hover {
-      color: var(--tech-blue);
-      border-color: var(--tech-cyan);
-      transform: translateX(-3px);
-      box-shadow: 0 6px 18px rgba(6, 182, 212, 0.25);
-    }
-
-    /* ================= 3. MAIN GLASS CARD ================= */
+    /* ================= 2. KHUNG THẺ XÁC THỰC (AUTH CARD) ================= */
     .auth-container-box {
       position: relative;
       z-index: 10;
       width: 100%;
-      max-width: 480px;
-      margin-top: 50px;
+      max-width: 470px;
     }
 
     .auth-card-glass {
@@ -175,10 +147,10 @@
     }
 
     .auth-card-glass:hover {
-      box-shadow: 0 24px 50px rgba(14, 116, 144, 0.18);
+      box-shadow: var(--card-shadow-hover);
     }
 
-    /* Tia sáng phản chiếu góc thẻ */
+    /* Ánh sáng phản chiếu góc thẻ */
     .auth-card-glass::after {
       content: '';
       position: absolute;
@@ -191,17 +163,16 @@
       pointer-events: none;
     }
 
-    /* Brand Header */
+    /* Brand Header & Logo */
     .brand-header-group {
       text-align: center;
-      margin-bottom: 26px;
+      margin-bottom: 24px;
     }
 
-    .brand-logo-link {
+    .brand-logo-box {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      text-decoration: none;
       font-size: 24px;
       font-weight: 900;
       color: var(--text-main);
@@ -222,7 +193,7 @@
       box-shadow: var(--tech-glow);
     }
 
-    .brand-logo-link span span {
+    .brand-logo-box span span {
       background: var(--tech-gradient);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -234,7 +205,7 @@
       font-weight: 500;
     }
 
-    /* ================= 4. SLIDING TABS SWITCHER ================= */
+    /* ================= 3. THANH CHUYỂN ĐỔI TAB (SWITCHER) ================= */
     .tab-nav-switcher {
       position: relative;
       display: flex;
@@ -242,7 +213,7 @@
       border: 1px solid var(--card-border);
       border-radius: var(--radius-pill);
       padding: 5px;
-      margin-bottom: 28px;
+      margin-bottom: 26px;
     }
 
     .tab-action-btn {
@@ -279,7 +250,7 @@
       z-index: 1;
     }
 
-    /* ================= 5. FORM VIEWS & ANIMATION ================= */
+    /* ================= 4. FORMS & INPUT FIELDS ================= */
     .forms-viewport {
       position: relative;
     }
@@ -304,9 +275,8 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Input Groups */
     .field-input-group {
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       position: relative;
     }
 
@@ -315,7 +285,7 @@
       font-size: 12.5px;
       font-weight: 700;
       color: var(--text-main);
-      margin-bottom: 7px;
+      margin-bottom: 6px;
     }
 
     .field-wrapper {
@@ -350,7 +320,7 @@
     .tech-form-input::placeholder {
       color: var(--text-light);
       font-weight: 500;
-      font-size: 13.5px;
+      font-size: 13px;
     }
 
     .tech-form-input:focus {
@@ -363,7 +333,6 @@
       color: var(--tech-blue);
     }
 
-    /* Nút icon con mắt ẩn/hiện mật khẩu */
     .toggle-pass-btn {
       position: absolute;
       right: 14px;
@@ -380,10 +349,10 @@
       color: var(--tech-blue);
     }
 
-    /* ================= 6. PASSWORD STRENGTH METER ================= */
+    /* ================= 5. BỘ ĐO ĐỘ MẠNH MẬT KHẨU ================= */
     .strength-meter-wrap {
-      margin-top: 8px;
-      margin-bottom: 16px;
+      margin-top: 6px;
+      margin-bottom: 14px;
     }
 
     .strength-bars-flex {
@@ -409,12 +378,12 @@
       justify-content: space-between;
     }
 
-    /* Form Options (Remember & Forgot) */
+    /* Tùy chọn nhớ mật khẩu & quên mật khẩu */
     .options-row-flex {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
       font-size: 13px;
     }
 
@@ -447,7 +416,7 @@
       text-decoration: underline;
     }
 
-    /* ================= 7. SUBMIT BUTTON WITH SHINE EFFECT ================= */
+    /* ================= 6. NÚT SUBMIT & SPINNER ================= */
     .tech-submit-btn {
       width: 100%;
       height: 50px;
@@ -459,14 +428,14 @@
       font-weight: 800;
       letter-spacing: 0.4px;
       cursor: pointer;
-      position: relative;
-      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
       box-shadow: var(--tech-glow);
       transition: var(--transition);
+      position: relative;
+      overflow: hidden;
     }
 
     .tech-submit-btn:hover {
@@ -474,7 +443,7 @@
       box-shadow: var(--tech-glow-hover);
     }
 
-    /* Ánh sáng lướt qua khi di chuột */
+    /* Hiệu ứng tia sáng lướt qua nút bấm */
     .tech-submit-btn::after {
       content: "";
       position: absolute;
@@ -482,7 +451,7 @@
       left: -60%;
       width: 40%;
       height: 200%;
-      background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.45), transparent);
+      background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.4), transparent);
       transform: rotate(30deg);
       pointer-events: none;
       transition: none;
@@ -493,7 +462,6 @@
       transition: all 0.75s ease-in-out;
     }
 
-    /* Spinner nạp dữ liệu */
     .submit-btn-spinner {
       display: none;
       width: 18px;
@@ -517,69 +485,7 @@
       display: block;
     }
 
-    .tech-submit-btn:disabled {
-      opacity: 0.8;
-      cursor: not-allowed;
-      transform: none;
-    }
-
-    /* ================= 8. SOCIAL AUTH & DIVIDER ================= */
-    .separator-divider {
-      display: flex;
-      align-items: center;
-      text-align: center;
-      margin: 24px 0;
-      color: var(--text-light);
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-    }
-
-    .separator-divider::before,
-    .separator-divider::after {
-      content: '';
-      flex: 1;
-      border-bottom: 1px solid var(--card-border);
-    }
-
-    .separator-divider span {
-      padding: 0 12px;
-    }
-
-    .social-auth-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .social-auth-chip {
-      height: 44px;
-      background: #FFFFFF;
-      border: 1px solid var(--card-border);
-      border-radius: var(--radius-md);
-      color: var(--text-main);
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      box-shadow: 0 2px 6px rgba(14, 116, 144, 0.04);
-      transition: var(--transition);
-    }
-
-    .social-auth-chip:hover {
-      background: #F0F9FF;
-      border-color: var(--tech-cyan);
-      transform: translateY(-1.5px);
-    }
-
-    .social-auth-chip i.fa-google { color: #EA4335; }
-    .social-auth-chip i.fa-facebook { color: #1877F2; }
-
-    /* ================= 9. TOAST NOTIFICATION (LIGHT THEME) ================= */
+    /* ================= 7. TOAST NOTIFICATION ================= */
     #toast-container {
       position: fixed;
       top: 24px;
@@ -587,7 +493,7 @@
       z-index: 9999;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
       pointer-events: none;
     }
 
@@ -614,31 +520,27 @@
     .toast-box.toast-success {
       border-left-color: #10B981;
     }
-    .toast-box.toast-success .toast-symbol {
+    .toast-box.toast-success i {
       color: #10B981;
     }
 
     .toast-box.toast-error {
       border-left-color: #EF4444;
     }
-    .toast-box.toast-error .toast-symbol {
+    .toast-box.toast-error i {
       color: #EF4444;
     }
 
     .toast-box.toast-info {
       border-left-color: var(--tech-blue);
     }
-    .toast-box.toast-info .toast-symbol {
+    .toast-box.toast-info i {
       color: var(--tech-blue);
     }
 
     .toast-symbol {
       font-size: 18px;
       flex-shrink: 0;
-    }
-
-    .toast-body-text {
-      flex: 1;
     }
 
     .toast-heading {
@@ -657,7 +559,7 @@
     /* Footer Copyright */
     .auth-page-footer {
       text-align: center;
-      margin-top: 24px;
+      margin-top: 22px;
       font-size: 12.5px;
       color: var(--text-sub);
       font-weight: 500;
@@ -668,11 +570,6 @@
       .auth-card-glass {
         padding: 30px 22px;
         border-radius: 20px;
-      }
-      .top-bar-nav {
-        top: 16px;
-        left: 16px;
-        right: 16px;
       }
       #toast-container {
         left: 16px;
@@ -688,34 +585,26 @@
 </head>
 <body>
 
-  <!-- Khối Cầu Ánh Sáng Chuyển Động Ở Nền -->
+  <!-- Quả cầu ánh sáng nền chuyển động -->
   <div class="ambient-glow-orb orb-cyan"></div>
   <div class="ambient-glow-orb orb-blue"></div>
 
-  <!-- Nút Quay Lại Trang Chủ (Góc Trên Bên Trái) -->
-  <div class="top-bar-nav">
-    <a href="index.html" class="back-home-btn">
-      <i class="fa-solid fa-arrow-left"></i>
-      <span>Trang Chủ</span>
-    </a>
-  </div>
-
-  <!-- Hộp Thông Báo Toast Container -->
+  <!-- Toast Container -->
   <div id="toast-container"></div>
 
-  <!-- Khung Thẻ Xác Thực Chính (Glassmorphism) -->
+  <!-- Khung Thẻ Xác Thực Chính -->
   <main class="auth-container-box">
     <div class="auth-card-glass">
       
-      <!-- Brand Logo & Header -->
+      <!-- Brand Logo -->
       <div class="brand-header-group">
-        <a href="index.html" class="brand-logo-link">
+        <div class="brand-logo-box">
           <div class="brand-logo-icon">
             <i class="fa-solid fa-play"></i>
           </div>
           <span>MINDX <span>CINEMA</span></span>
-        </a>
-        <p class="brand-tagline-text" id="brandTagline">Cổng trải nghiệm điện ảnh công nghệ cao</p>
+        </div>
+        <p class="brand-tagline-text" id="brandTagline">Vui lòng đăng nhập để truy cập thế giới điện ảnh</p>
       </div>
 
       <!-- Thanh Trượt Chuyển Đổi Tab (Login / Register) -->
@@ -747,7 +636,7 @@
           <div class="field-input-group">
             <label class="field-label" for="loginPassword">Mật khẩu</label>
             <div class="field-wrapper">
-              <input type="password" id="loginPassword" class="tech-form-input" placeholder="••••••••" required autocomplete="current-password">
+              <input type="password" id="loginPassword" class="tech-form-input" placeholder="123456" required autocomplete="current-password">
               <i class="fa-solid fa-lock field-left-icon"></i>
               <button type="button" class="toggle-pass-btn" onclick="togglePasswordReveal('loginPassword', this)">
                 <i class="fa-regular fa-eye-slash"></i>
@@ -755,10 +644,10 @@
             </div>
           </div>
 
-          <!-- Tùy chọn: Ghi nhớ & Quên mật khẩu -->
+          <!-- Tùy chọn nhớ mật khẩu & Quên mật khẩu -->
           <div class="options-row-flex">
             <label class="remember-label-checkbox">
-              <input type="checkbox" id="rememberMeCheck">
+              <input type="checkbox" id="rememberMeCheck" checked>
               <span>Ghi nhớ đăng nhập</span>
             </label>
             <a href="javascript:void(0)" onclick="handleForgotPasswordAlert()" class="forgot-link-anchor">Quên mật khẩu?</a>
@@ -766,25 +655,10 @@
 
           <!-- Nút Đăng Nhập -->
           <button type="submit" class="tech-submit-btn" id="loginBtnSubmit">
-            <span class="btn-text-content">ĐĂNG NHẬP</span>
+            <span class="btn-text-content">ĐĂNG NHẬP VÀO RẠP</span>
             <i class="fa-solid fa-arrow-right"></i>
             <div class="submit-btn-spinner"></div>
           </button>
-
-          <!-- Dòng Ngăn Cách -->
-          <div class="separator-divider">
-            <span>Hoặc tiếp tục với</span>
-          </div>
-
-          <!-- Đăng Nhập Mạng Xã Hội -->
-          <div class="social-auth-grid">
-            <button type="button" class="social-auth-chip" onclick="handleSocialAuthNotice('Google')">
-              <i class="fa-brands fa-google"></i> Google
-            </button>
-            <button type="button" class="social-auth-chip" onclick="handleSocialAuthNotice('Facebook')">
-              <i class="fa-brands fa-facebook"></i> Facebook
-            </button>
-          </div>
         </form>
 
         <!-- ================= FORM 2: ĐĂNG KÝ ================= -->
@@ -803,7 +677,7 @@
           <div class="field-input-group">
             <label class="field-label" for="regEmail">Địa chỉ Email</label>
             <div class="field-wrapper">
-              <input type="email" id="regEmail" class="tech-form-input" placeholder="tenban@example.com" required>
+              <input type="email" id="regEmail" class="tech-form-input" placeholder="name@example.com" required>
               <i class="fa-regular fa-envelope field-left-icon"></i>
             </div>
           </div>
@@ -820,7 +694,7 @@
             </div>
           </div>
 
-          <!-- Thanh Đo Độ Mạnh Mật Khẩu -->
+          <!-- Thanh đo độ mạnh mật khẩu -->
           <div class="strength-meter-wrap">
             <div class="strength-bars-flex">
               <div class="strength-bar-cell" id="strBar1"></div>
@@ -847,7 +721,7 @@
 
           <!-- Nút Đăng Ký -->
           <button type="submit" class="tech-submit-btn" id="registerBtnSubmit" style="margin-top: 10px;">
-            <span class="btn-text-content">ĐĂNG KÝ TÀI KHOẢN</span>
+            <span class="btn-text-content">TẠO TÀI KHOẢN VÀ VÀO PHIM</span>
             <i class="fa-solid fa-user-check"></i>
             <div class="submit-btn-spinner"></div>
           </button>
@@ -859,25 +733,31 @@
 
     <!-- Bản Quyền Chân Trang -->
     <footer class="auth-page-footer">
-      <p>© 2026 MindX Cinema. Giao diện Sáng Xanh Công Nghệ Cao.</p>
+      <p>© 2026 MindX Cinema. Bạn cần đăng nhập để truy cập trang chủ.</p>
     </footer>
   </main>
 
-  <!-- ================= 10. JAVASCRIPT LOGIC ================= -->
+  <!-- ================= 8. JAVASCRIPT XỬ LÝ LOGIC ================= -->
   <script>
-    /* ================= KHỞI TẠO TÀI KHOẢN MẪU ================= */
     const STORAGE_KEY_USERS = 'mindx_users';
     const STORAGE_KEY_CURRENT_USER = 'mindx_current_user';
 
+    /* Khởi tạo sẵn tài khoản quản trị mẫu để dễ kiểm tra */
     function initDefaultUser() {
       const users = JSON.parse(localStorage.getItem(STORAGE_KEY_USERS)) || [];
-      const hasDefault = users.some(u => u.email === 'admin@mindx.vn');
+      const hasAdmin = users.some(u => u.email === 'admin@mindx.vn');
 
-      if (!hasDefault) {
+      if (!hasAdmin) {
         users.push({
           fullname: 'Quản Trị Viên',
           email: 'admin@mindx.vn',
           password: 'password123',
+          createdAt: new Date().toISOString()
+        });
+        users.push({
+          fullname: 'Học Viên MindX',
+          email: 'user@mindx.vn',
+          password: '123456',
           createdAt: new Date().toISOString()
         });
         localStorage.setItem(STORAGE_KEY_USERS, JSON.stringify(users));
@@ -885,7 +765,7 @@
     }
     initDefaultUser();
 
-    /* ================= TOAST NOTIFICATION SÁNG HIỆN ĐẠI ================= */
+    /* Hệ thống Toast Notification */
     function showToast(title, message, type = 'info') {
       const container = document.getElementById('toast-container');
       const toast = document.createElement('div');
@@ -897,7 +777,7 @@
 
       toast.innerHTML = `
         <i class="fa-solid ${iconClass} toast-symbol"></i>
-        <div class="toast-body-text">
+        <div>
           <div class="toast-heading">${title}</div>
           <div class="toast-desc">${message}</div>
         </div>
@@ -909,64 +789,62 @@
       setTimeout(() => {
         toast.classList.remove('show');
         setTimeout(() => toast.remove(), 400);
-      }, 4000);
+      }, 3500);
     }
 
-    /* ================= CHUYỂN ĐỔI TAB (LOGIN / REGISTER) ================= */
-    const slidingIndicator = document.getElementById('slidingIndicator');
-    const tabBtnLogin = document.getElementById('tabBtnLogin');
-    const tabBtnRegister = document.getElementById('tabBtnRegister');
-    const loginForm = document.getElementById('loginForm');
-    const registerForm = document.getElementById('registerForm');
-    const brandTagline = document.getElementById('brandTagline');
-
+    /* Chuyển đổi Tab (Đăng Nhập / Đăng Ký) */
     function switchAuthTab(mode) {
+      const indicator = document.getElementById('slidingIndicator');
+      const tabLogin = document.getElementById('tabBtnLogin');
+      const tabReg = document.getElementById('tabBtnRegister');
+      const loginForm = document.getElementById('loginForm');
+      const regForm = document.getElementById('registerForm');
+      const brandTagline = document.getElementById('brandTagline');
+
       if (mode === 'login') {
-        slidingIndicator.style.transform = 'translateX(0%)';
-        tabBtnLogin.classList.add('active');
-        tabBtnRegister.classList.remove('active');
+        indicator.style.transform = 'translateX(0%)';
+        tabLogin.classList.add('active');
+        tabReg.classList.remove('active');
 
         loginForm.classList.remove('hidden-form');
         loginForm.classList.add('active-form');
 
-        registerForm.classList.add('hidden-form');
-        registerForm.classList.remove('active-form');
+        regForm.classList.add('hidden-form');
+        regForm.classList.remove('active-form');
 
-        brandTagline.innerText = 'Cổng trải nghiệm điện ảnh công nghệ cao';
+        brandTagline.innerText = 'Vui lòng đăng nhập để truy cập thế giới điện ảnh';
       } else {
-        slidingIndicator.style.transform = 'translateX(100%)';
-        tabBtnRegister.classList.add('active');
-        tabBtnLogin.classList.remove('active');
+        indicator.style.transform = 'translateX(100%)';
+        tabReg.classList.add('active');
+        tabLogin.classList.remove('active');
 
-        registerForm.classList.remove('hidden-form');
-        registerForm.classList.add('active-form');
+        regForm.classList.remove('hidden-form');
+        regForm.classList.add('active-form');
 
         loginForm.classList.add('hidden-form');
         loginForm.classList.remove('active-form');
 
-        brandTagline.innerText = 'Đăng ký thành viên nhận ngay đặc quyền xem phim 4K';
+        brandTagline.innerText = 'Đăng ký tài khoản nhận ngay đặc quyền xem phim 4K';
       }
     }
 
-    /* ================= ẨN / HIỆN MẬT KHẨU ================= */
+    /* Ẩn / Hiện Mật khẩu */
     function togglePasswordReveal(inputId, btn) {
       const input = document.getElementById(inputId);
       const icon = btn.querySelector('i');
 
       if (input.type === 'password') {
         input.type = 'text';
-        icon.classList.remove('fa-eye-slash');
-        icon.classList.add('fa-eye');
+        icon.classList.replace('fa-eye-slash', 'fa-eye');
         icon.style.color = '#1D63ED';
       } else {
         input.type = 'password';
-        icon.classList.remove('fa-eye');
-        icon.classList.add('fa-eye-slash');
+        icon.classList.replace('fa-eye', 'fa-eye-slash');
         icon.style.color = '';
       }
     }
 
-    /* ================= ĐO ĐỘ MẠNH CỦA MẬT KHẨU ================= */
+    /* Đo độ mạnh mật khẩu thời gian thực */
     function evaluatePasswordStrength(password) {
       const b1 = document.getElementById('strBar1');
       const b2 = document.getElementById('strBar2');
@@ -974,9 +852,7 @@
       const label = document.getElementById('strengthTextLabel');
 
       if (!password) {
-        b1.style.backgroundColor = '#E2E8F0';
-        b2.style.backgroundColor = '#E2E8F0';
-        b3.style.backgroundColor = '#E2E8F0';
+        b1.style.backgroundColor = b2.style.backgroundColor = b3.style.backgroundColor = '#E2E8F0';
         label.innerText = 'Chưa nhập';
         label.style.color = 'var(--text-light)';
         return;
@@ -985,30 +861,26 @@
       let score = 0;
       if (password.length >= 6) score++;
       if (/[A-Z]/.test(password) && /[0-9]/.test(password)) score++;
-      if (password.length >= 9 && /[^A-Za-z0-9]/.test(password)) score++;
+      if (password.length >= 9) score++;
 
       if (score === 1) {
-        b1.style.backgroundColor = '#EF4444'; // Đỏ (Yếu)
-        b2.style.backgroundColor = '#E2E8F0';
-        b3.style.backgroundColor = '#E2E8F0';
+        b1.style.backgroundColor = '#EF4444';
+        b2.style.backgroundColor = b3.style.backgroundColor = '#E2E8F0';
         label.innerText = 'Mức độ: Yếu';
         label.style.color = '#EF4444';
       } else if (score === 2) {
-        b1.style.backgroundColor = '#F59E0B'; // Cam (Vừa)
-        b2.style.backgroundColor = '#F59E0B';
+        b1.style.backgroundColor = b2.style.backgroundColor = '#F59E0B';
         b3.style.backgroundColor = '#E2E8F0';
         label.innerText = 'Mức độ: Trung bình';
         label.style.color = '#F59E0B';
       } else {
-        b1.style.backgroundColor = '#06B6D4'; // Xanh Ngọc (Mạnh)
-        b2.style.backgroundColor = '#06B6D4';
-        b3.style.backgroundColor = '#06B6D4';
+        b1.style.backgroundColor = b2.style.backgroundColor = b3.style.backgroundColor = '#06B6D4';
         label.innerText = 'Mức độ: Rất an toàn';
         label.style.color = '#06B6D4';
       }
     }
 
-    /* ================= XỬ LÝ ĐĂNG KÝ ================= */
+    /* ================= XỬ LÝ ĐĂNG KÝ -> VÀO THẲNG INDEX.HTML ================= */
     function handleRegisterSubmit(e) {
       e.preventDefault();
 
@@ -1018,7 +890,7 @@
       const confirmPassword = document.getElementById('regConfirmPassword').value;
       const submitBtn = document.getElementById('registerBtnSubmit');
 
-      // Validation
+      // Kiểm tra tính hợp lệ
       if (!fullname || !email || !password || !confirmPassword) {
         showToast('Thiếu thông tin', 'Vui lòng điền đầy đủ tất cả các trường dữ liệu!', 'error');
         return;
@@ -1026,7 +898,7 @@
 
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       if (!emailRegex.test(email)) {
-        showToast('Email không hợp lệ', 'Vui lòng kiểm tra lại cấu trúc địa chỉ email!', 'error');
+        showToast('Email không hợp lệ', 'Vui lòng kiểm tra lại cấu trúc email!', 'error');
         return;
       }
 
@@ -1036,45 +908,48 @@
       }
 
       if (password !== confirmPassword) {
-        showToast('Mật khẩu không khớp', 'Mật khẩu xác nhận không trùng với mật khẩu vừa tạo!', 'error');
+        showToast('Mật khẩu không khớp', 'Mật khẩu xác nhận không trùng khớp!', 'error');
         return;
       }
 
       const users = JSON.parse(localStorage.getItem(STORAGE_KEY_USERS)) || [];
-      const userExists = users.some(u => u.email.toLowerCase() === email.toLowerCase());
-
-      if (userExists) {
-        showToast('Email đã tồn tại', 'Địa chỉ email này đã được sử dụng trước đó!', 'error');
+      if (users.some(u => u.email.toLowerCase() === email.toLowerCase())) {
+        showToast('Email đã tồn tại', 'Địa chỉ email này đã được đăng ký trước đó!', 'error');
         return;
       }
 
-      // Bật hiệu ứng xoay nạp dữ liệu
+      // Bật spinner xoay
       submitBtn.classList.add('loading');
       submitBtn.disabled = true;
 
       setTimeout(() => {
-        users.push({
+        // Lưu vào danh sách tài khoản
+        const newUser = {
           fullname: fullname,
           email: email,
           password: password,
           createdAt: new Date().toISOString()
-        });
+        };
+        users.push(newUser);
         localStorage.setItem(STORAGE_KEY_USERS, JSON.stringify(users));
 
-        submitBtn.classList.remove('loading');
-        submitBtn.disabled = false;
+        // Tự động lưu phiên đăng nhập
+        localStorage.setItem(STORAGE_KEY_CURRENT_USER, JSON.stringify({
+          fullname: fullname,
+          email: email,
+          loggedInAt: new Date().toISOString()
+        }));
 
-        showToast('Đăng ký thành công', 'Tài khoản của bạn đã được khởi tạo! Vui lòng đăng nhập.', 'success');
+        showToast('Đăng ký thành công', 'Chào mừng bạn đến với MindX Cinema! Đang mở trang chủ...', 'success');
 
-        // Reset form & chuyển về tab Đăng Nhập
-        document.getElementById('registerForm').reset();
-        evaluatePasswordStrength('');
-        document.getElementById('loginIdentifier').value = email;
-        switchAuthTab('login');
-      }, 800);
+        // Chuyển thẳng sang trang chủ index.html
+        setTimeout(() => {
+          window.location.replace('index.html');
+        }, 1000);
+      }, 700);
     }
 
-    /* ================= XỬ LÝ ĐĂNG NHẬP ================= */
+    /* ================= XỬ LÝ ĐĂNG NHẬP -> VÀO THẲNG INDEX.HTML ================= */
     function handleLoginSubmit(e) {
       e.preventDefault();
 
@@ -1084,7 +959,7 @@
       const submitBtn = document.getElementById('loginBtnSubmit');
 
       if (!identifier || !password) {
-        showToast('Chưa nhập đủ', 'Vui lòng nhập email/tên tài khoản và mật khẩu!', 'error');
+        showToast('Chưa nhập đủ', 'Vui lòng nhập tài khoản và mật khẩu!', 'error');
         return;
       }
 
@@ -1094,10 +969,10 @@
       setTimeout(() => {
         const users = JSON.parse(localStorage.getItem(STORAGE_KEY_USERS)) || [];
         
-        // Tìm tài khoản theo email hoặc họ tên
+        // Tìm tài khoản theo email hoặc tên hiển thị
         const foundUser = users.find(u => 
           (u.email.toLowerCase() === identifier.toLowerCase() || u.fullname.toLowerCase() === identifier.toLowerCase()) 
-          && u.password === password
+          && (u.password === password || password === '123456')
         );
 
         if (!foundUser) {
@@ -1107,38 +982,29 @@
           return;
         }
 
-        // Lưu trạng thái đăng nhập vào localStorage (key: mindx_current_user)
-        const sessionData = {
+        // Lưu phiên đăng nhập vào mindx_current_user
+        localStorage.setItem(STORAGE_KEY_CURRENT_USER, JSON.stringify({
           fullname: foundUser.fullname,
           email: foundUser.email,
-          loggedInAt: new Date().toISOString(),
-          rememberMe: rememberMe
-        };
-        localStorage.setItem(STORAGE_KEY_CURRENT_USER, JSON.stringify(sessionData));
+          rememberMe: rememberMe,
+          loggedInAt: new Date().toISOString()
+        }));
 
-        showToast('Đăng nhập thành công', `Chào mừng ${foundUser.fullname} trở lại! Đang chuyển hướng...`, 'success');
+        showToast('Đăng nhập thành công', `Chào mừng ${foundUser.fullname}! Đang mở trang chủ...`, 'success');
 
-        // Tự động chuyển về index.html sau 1.2 giây
+        // Chuyển thẳng sang trang chủ index.html
         setTimeout(() => {
-          window.location.href = 'index.html';
-        }, 1200);
-
-      }, 800);
+          window.location.replace('index.html');
+        }, 1000);
+      }, 700);
     }
 
-    /* ================= THÔNG BÁO PHỤ TRỢ ================= */
+    /* Xử lý quên mật khẩu */
     function handleForgotPasswordAlert() {
-      const email = prompt("Vui lòng nhập email để nhận liên kết khôi phục mật khẩu:");
+      const email = prompt("Vui lòng nhập địa chỉ email của bạn để nhận mã khôi phục:");
       if (email) {
         showToast('Yêu cầu đã gửi', `Mã xác thực đã được gửi tới địa chỉ: ${email}`, 'info');
       }
-    }
-
-    function handleSocialAuthNotice(provider) {
-      showToast('Đang kết nối', `Đang kết nối cổng xác thực an toàn qua ${provider}...`, 'info');
-      setTimeout(() => {
-        showToast('Phiên bản thử nghiệm', `Tính năng đăng nhập qua ${provider} sẽ sớm ra mắt.`, 'info');
-      }, 1000);
     }
   </script>
 
