@@ -1687,11 +1687,11 @@
     });
   </script>
 <!-- ============================================================== -->
-<!-- ============= CINEBOT AI: TRỢ LÝ ĐIỆN ẢNH THÔNG MINH =========== -->
+<!-- ============= CINEBOT AI: TRỢ LÝ ĐIỆN ẢNH SIÊU THÔNG MINH ======= -->
 <!-- ============================================================== -->
 
 <style>
-  /* ================= CSS CINEBOT AI WIDGET ================= */
+  /* ================= CSS CINEBOT AI ================= */
   #cinebot-widget {
     position: fixed;
     bottom: 24px;
@@ -1723,7 +1723,7 @@
     box-shadow: 0 12px 32px rgba(29, 99, 237, 0.6);
   }
 
-  /* Vòng sóng năng lượng công nghệ nhấp nháy */
+  /* Vòng sóng công nghệ nhấp nháy */
   .cinebot-pulse-ring {
     position: absolute;
     inset: -4px;
@@ -1754,16 +1754,16 @@
     position: fixed;
     bottom: 96px;
     right: 24px;
-    width: 380px;
+    width: 400px;
     max-width: calc(100vw - 32px);
-    height: 550px;
+    height: 580px;
     max-height: calc(100vh - 120px);
-    background: rgba(255, 255, 255, 0.94);
+    background: rgba(255, 255, 255, 0.96);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     border: 1px solid #BAE6FD;
     border-radius: 22px;
-    box-shadow: 0 20px 50px rgba(14, 116, 144, 0.2);
+    box-shadow: 0 20px 50px rgba(14, 116, 144, 0.22);
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -1783,7 +1783,7 @@
   /* Header Chatbot */
   .cinebot-header {
     background: linear-gradient(135deg, #1D63ED 0%, #06B6D4 100%);
-    padding: 16px 18px;
+    padding: 14px 18px;
     color: #FFFFFF;
     display: flex;
     align-items: center;
@@ -1829,9 +1829,15 @@
   }
 
   .cinebot-header-sub {
-    font-size: 11.5px;
-    opacity: 0.85;
+    font-size: 11px;
+    opacity: 0.9;
     font-weight: 500;
+  }
+
+  .cinebot-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
   }
 
   .cinebot-header-btn {
@@ -1845,12 +1851,12 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    font-size: 13px;
     transition: all 0.2s;
   }
 
   .cinebot-header-btn:hover {
     background: rgba(255, 255, 255, 0.3);
-    transform: rotate(90deg);
   }
 
   /* Khung Tin Nhắn Cuộn */
@@ -1903,10 +1909,10 @@
   }
 
   .cinebot-bubble {
-    max-width: 80%;
-    padding: 11px 15px;
+    max-width: 82%;
+    padding: 12px 16px;
     font-size: 13.5px;
-    line-height: 1.5;
+    line-height: 1.6;
     border-radius: 16px;
     word-break: break-word;
   }
@@ -1926,12 +1932,12 @@
     box-shadow: 0 4px 14px rgba(29, 99, 237, 0.25);
   }
 
-  /* Thẻ Phim Mini Gợi Ý Trực Quan Trong Khung Chat */
+  /* Thẻ Phim Mini Gợi Ý Trực Quan */
   .cinebot-movie-card {
     background: #F0F9FF;
     border: 1px solid #BAE6FD;
     border-radius: 12px;
-    padding: 9px;
+    padding: 8px 10px;
     margin-top: 8px;
     display: flex;
     gap: 10px;
@@ -1948,10 +1954,10 @@
   }
 
   .cinebot-card-thumb {
-    width: 48px;
-    height: 68px;
+    width: 44px;
+    height: 62px;
     object-fit: cover;
-    border-radius: 8px;
+    border-radius: 6px;
     flex-shrink: 0;
   }
 
@@ -1961,7 +1967,7 @@
   }
 
   .cinebot-card-title {
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 800;
     color: #0B1F3A;
     white-space: nowrap;
@@ -1972,11 +1978,11 @@
   .cinebot-card-meta {
     font-size: 11px;
     color: #64748B;
-    margin: 3px 0;
+    margin: 2px 0;
   }
 
   .cinebot-card-badge {
-    font-size: 10.5px;
+    font-size: 10px;
     font-weight: 800;
     color: #D97706;
     background: #FEF3C7;
@@ -2032,12 +2038,12 @@
 
   .cinebot-input-box input {
     flex: 1;
-    height: 40px;
+    height: 42px;
     background: #F8FAFC;
     border: 1px solid #CBD5E1;
     border-radius: 100px;
     padding: 0 16px;
-    font-size: 13px;
+    font-size: 13.5px;
     color: #0B1F3A;
     outline: none;
     transition: all 0.25s;
@@ -2050,8 +2056,8 @@
   }
 
   .cinebot-send-btn {
-    width: 40px;
-    height: 40px;
+    width: 42px;
+    height: 42px;
     border-radius: 50%;
     background: linear-gradient(135deg, #1D63ED, #06B6D4);
     border: none;
@@ -2060,9 +2066,10 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 14px;
+    font-size: 15px;
     box-shadow: 0 4px 12px rgba(6, 182, 212, 0.3);
     transition: all 0.2s;
+    flex-shrink: 0;
   }
 
   .cinebot-send-btn:hover {
@@ -2073,7 +2080,7 @@
   .cinebot-typing-dots {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 5px;
     padding: 4px 2px;
   }
 
@@ -2098,9 +2105,9 @@
 <div id="cinebot-widget">
   
   <!-- Nút Tròn Mở Chatbot -->
-  <button class="cinebot-trigger-btn" id="cinebotTrigger" title="Trợ lý điện ảnh CineBot AI">
+  <button class="cinebot-trigger-btn" id="cinebotTrigger" title="Trò chuyện cùng CineBot AI (Powered by GPT/Gemini)">
     <div class="cinebot-pulse-ring"></div>
-    <i class="fa-solid fa-robot"></i>
+    <i class="fa-solid fa-wand-magic-sparkles"></i>
     <div class="cinebot-badge-dot"></div>
   </button>
 
@@ -2111,34 +2118,39 @@
     <div class="cinebot-header">
       <div class="cinebot-header-left">
         <div class="cinebot-avatar-wrap">
-          <i class="fa-solid fa-wand-magic-sparkles"></i>
+          <i class="fa-solid fa-robot"></i>
           <span class="cinebot-status-online"></span>
         </div>
         <div>
-          <div class="cinebot-header-title">CineBot AI Assistant</div>
-          <div class="cinebot-header-sub">Hệ thống gợi ý phim thông minh</div>
+          <div class="cinebot-header-title">CineBot Ultra AI</div>
+          <div class="cinebot-header-sub">Mô hình AI đa năng • Trả lời tự do 24/7</div>
         </div>
       </div>
-      <button class="cinebot-header-btn" id="cinebotCloseBtn" title="Thu nhỏ">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
+      <div class="cinebot-header-actions">
+        <button class="cinebot-header-btn" onclick="cinebotResetChat()" title="Xóa đoạn chat làm mới">
+          <i class="fa-solid fa-rotate-right"></i>
+        </button>
+        <button class="cinebot-header-btn" id="cinebotCloseBtn" title="Thu nhỏ">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
     </div>
 
     <!-- Khung Danh Sách Tin Nhắn -->
     <div class="cinebot-messages-box" id="cinebotMessagesBox"></div>
 
-    <!-- Khối Gợi Ý Câu Hỏi Nhanh (Chips) -->
+    <!-- Khối Gợi Ý Câu Hỏi Nhanh (Chips Đa Dạng) -->
     <div class="cinebot-suggestions-bar" id="cinebotSuggestionsBar">
-      <button class="cinebot-chip-btn" onclick="cinebotQuickAsk('Top phim IMDb cao nhất')">🌟 Top phim hay nhất</button>
-      <button class="cinebot-chip-btn" onclick="cinebotQuickAsk('Gợi ý phim hành động')">💥 Phim Hành động</button>
-      <button class="cinebot-chip-btn" onclick="cinebotQuickAsk('Gợi ý phim viễn tưởng')">🚀 Phim Viễn tưởng</button>
-      <button class="cinebot-chip-btn" onclick="cinebotQuickAsk('Cách xem phim chất lượng 4K')">⚡ Xem 4K thế nào?</button>
+      <button class="cinebot-chip-btn" onclick="cinebotQuickAsk('Giải thích cái kết phim Inception')">🧠 Giải thích Inception</button>
+      <button class="cinebot-chip-btn" onclick="cinebotQuickAsk('Gợi ý cho tôi 3 phim hack não đỉnh nhất')">🤯 Phim hack não</button>
+      <button class="cinebot-chip-btn" onclick="cinebotQuickAsk('Viết một bài thơ hài hước về xem phim đêm')">✍️ Làm thơ xem phim</button>
+      <button class="cinebot-chip-btn" onclick="cinebotQuickAsk('So sánh vũ trụ điện ảnh Marvel và DC')">⚔️ Marvel vs DC</button>
     </div>
 
     <!-- Thanh Nhập Tin Nhắn -->
     <div class="cinebot-input-box">
-      <input type="text" id="cinebotInput" placeholder="Hỏi tên phim, thể loại hoặc cách xem..." onkeydown="if(event.key==='Enter') cinebotSendMessage()">
-      <button class="cinebot-send-btn" onclick="cinebotSendMessage()">
+      <input type="text" id="cinebotInput" placeholder="Hỏi bất cứ điều gì về phim ảnh, đời sống..." onkeydown="if(event.key==='Enter') cinebotSendMessage()">
+      <button class="cinebot-send-btn" id="cinebotSendBtn" onclick="cinebotSendMessage()">
         <i class="fa-solid fa-paper-plane"></i>
       </button>
     </div>
@@ -2147,19 +2159,23 @@
 
 </div>
 
-<!-- ================= TRÍ TUỆ NHÂN TẠO CỦA CINEBOT (JAVASCRIPT) ================= -->
+<!-- ================= TRÍ TUỆ NHÂN TẠO CINEBOT (LLM ENGINE) ================= -->
 <script>
-  /* KHO TRI THỨC ĐIỆN ẢNH CỦA CINEBOT */
-  const CINEBOT_DATABASE = [
-    { id: 1, name: "Under the Dome", rating: 7.9, genres: ["Drama", "Science-Fiction", "Thriller"], desc: "Một mái vòm vô hình bất ngờ bao trùm toàn bộ thị trấn nhỏ.", thumb: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=400&q=80" },
-    { id: 2, name: "Person of Interest", rating: 8.5, genres: ["Action", "Crime", "Drama"], desc: "AI tối tân dự đoán trước các vụ trọng án trước khi chúng xảy ra.", thumb: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=400&q=80" },
-    { id: 3, name: "Bitten", rating: 7.6, genres: ["Drama", "Horror", "Action"], desc: "Cuộc chiến sinh tồn của nữ người sói bảo vệ bầy đàn trước kẻ thù.", thumb: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=400&q=80" },
-    { id: 4, name: "Arrow", rating: 8.2, genres: ["Action", "Adventure", "Crime"], desc: "Tỷ phú Oliver Queen trừ gian diệt bạo với danh tính Mũi Tên Xanh.", thumb: "https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=400&q=80" },
-    { id: 5, name: "True Detective", rating: 8.9, genres: ["Drama", "Crime", "Thriller"], desc: "Siêu phẩm trinh thám hình sự gai góc với các vụ án mạng rùng rợn.", thumb: "https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=400&q=80" },
-    { id: 6, name: "The 100", rating: 7.8, genres: ["Action", "Drama", "Science-Fiction"], desc: "100 bạn trẻ quay lại Trái Đất hoang tàn sau thảm họa hạt nhân.", thumb: "https://images.unsplash.com/photo-1563089145-599997674d42?auto=format&fit=crop&w=400&q=80" },
-    { id: 7, name: "Homeland", rating: 8.3, genres: ["Drama", "Thriller", "Crime"], desc: "Cuộc đấu trí nghẹt thở giữa đặc vụ CIA và kẻ tình nghi gián điệp.", thumb: "https://images.unsplash.com/photo-1518173946687-a4c8a383392e?auto=format&fit=crop&w=400&q=80" },
-    { id: 8, name: "Glee", rating: 7.2, genres: ["Comedy", "Music", "Drama"], desc: "Năng lượng tuổi trẻ và âm nhạc thăng hoa của dàn hợp xướng.", thumb: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=400&q=80" }
+  // Kho dữ liệu phim liên kết nội bộ
+  const CINEBOT_SITE_MOVIES = [
+    { id: 1, name: "Under the Dome", rating: 7.9, genres: ["Drama", "Science-Fiction", "Thriller"], thumb: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=400&q=80" },
+    { id: 2, name: "Person of Interest", rating: 8.5, genres: ["Action", "Crime", "Drama"], thumb: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=400&q=80" },
+    { id: 3, name: "Bitten", rating: 7.6, genres: ["Drama", "Horror", "Action"], thumb: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=400&q=80" },
+    { id: 4, name: "Arrow", rating: 8.2, genres: ["Action", "Adventure", "Crime"], thumb: "https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=400&q=80" },
+    { id: 5, name: "True Detective", rating: 8.9, genres: ["Drama", "Crime", "Thriller"], thumb: "https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=400&q=80" },
+    { id: 6, name: "The 100", rating: 7.8, genres: ["Action", "Drama", "Science-Fiction"], thumb: "https://images.unsplash.com/photo-1563089145-599997674d42?auto=format&fit=crop&w=400&q=80" },
+    { id: 7, name: "Homeland", rating: 8.3, genres: ["Drama", "Thriller", "Crime"], thumb: "https://images.unsplash.com/photo-1518173946687-a4c8a383392e?auto=format&fit=crop&w=400&q=80" },
+    { id: 8, name: "Glee", rating: 7.2, genres: ["Comedy", "Music", "Drama"], thumb: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=400&q=80" }
   ];
+
+  // Bộ nhớ hội thoại (Conversation Memory) giống hệt ChatGPT
+  let cinebotChatHistory = [];
+  let isCinebotThinking = false;
 
   const cinebotTrigger = document.getElementById('cinebotTrigger');
   const cinebotWindow = document.getElementById('cinebotWindow');
@@ -2167,13 +2183,11 @@
   const cinebotMessagesBox = document.getElementById('cinebotMessagesBox');
   const cinebotInput = document.getElementById('cinebotInput');
 
-  let cinebotInitialized = false;
-
-  // Bật / Tắt cửa sổ chat
+  // Đóng/Mở Widget
   cinebotTrigger.addEventListener('click', () => {
     cinebotWindow.classList.toggle('active');
     if (cinebotWindow.classList.contains('active')) {
-      if (!cinebotInitialized) initCinebotGreeting();
+      if (cinebotChatHistory.length === 0) initCinebotWelcome();
       cinebotInput.focus();
     }
   });
@@ -2182,37 +2196,41 @@
     cinebotWindow.classList.remove('active');
   });
 
-  // Khởi tạo lời chào thông minh theo ngữ cảnh
-  function initCinebotGreeting() {
-    cinebotInitialized = true;
+  // Khởi tạo lời chào ban đầu
+  function initCinebotWelcome() {
     let userName = 'bạn';
     try {
-      const currentUser = JSON.parse(localStorage.getItem('mindx_current_user'));
-      if (currentUser && currentUser.fullname) userName = currentUser.fullname;
+      const u = JSON.parse(localStorage.getItem('mindx_current_user'));
+      if (u && u.fullname) userName = u.fullname;
     } catch(e) {}
 
-    // Kiểm tra xem đang ở trang detail hay trang index
     const isDetailPage = window.location.pathname.includes('detail.html');
+    let welcomeMsg = "";
 
     if (isDetailPage) {
-      const currentMovieTitle = document.getElementById('movieTitle')?.innerText || 'bộ phim này';
-      addBotMessage(`Xin chào <b>${userName}</b>! 👋 Mình nhận thấy bạn đang xem <b>"${currentMovieTitle}"</b>.<br><br>Bạn có muốn mình <b>tóm tắt nhanh nội dung</b>, đánh giá xem có đáng xem không, hay gợi ý các phim tương tự?`);
-      
-      // Đổi gợi ý nhanh phù hợp với trang detail
-      const bar = document.getElementById('cinebotSuggestionsBar');
-      bar.innerHTML = `
-        <button class="cinebot-chip-btn" onclick="cinebotQuickAsk('Tóm tắt phim này')">📖 Tóm tắt phim</button>
-        <button class="cinebot-chip-btn" onclick="cinebotQuickAsk('Phim này có đáng xem không?')">⭐ Đánh giá phim</button>
-        <button class="cinebot-chip-btn" onclick="cinebotQuickAsk('Gợi ý phim tương tự')">🎬 Phim tương tự</button>
-        <button class="cinebot-chip-btn" onclick="cinebotQuickAsk('Chuyển tập phim thế nào?')">📺 Cách chọn tập</button>
-      `;
+      const currentTitle = document.getElementById('movieTitle')?.innerText || 'bộ phim này';
+      welcomeMsg = `Chào <b>${userName}</b>! Mình là <b>CineBot AI</b> 🤖.<br>Mình thấy bạn đang mở <b>"${currentTitle}"</b>. Cứ hỏi mình thoải mái về <b>cốt truyện, giải thích cái kết, đánh giá chi tiết</b> hoặc bất cứ đề tài điện ảnh nào trên thế giới nhé!`;
     } else {
-      addBotMessage(`Chào <b>${userName}</b>! Mình là <b>CineBot AI</b> 🤖.<br>Mình có thể gợi ý phim theo tâm trạng, tìm kiếm bom tấn theo điểm số hoặc giải đáp mọi thắc mắc về rạp MindX Cinema. Hôm nay bạn muốn xem gì?`);
+      welcomeMsg = `Chào <b>${userName}</b>! Mình là <b>CineBot Ultra AI</b> 🌟.<br>Bạn có thể hỏi mình mọi thứ: từ gợi ý phim, phân tích kịch bản, đố vui điện ảnh, cho đến trò chuyện tán gẫu tự do y như ChatGPT & Gemini. Bạn đang có thắc mắc gì nào?`;
     }
+
+    addBotMessageToUI(welcomeMsg);
   }
 
-  // Thêm tin nhắn của User
-  function addUserMessage(text) {
+  // Làm mới cuộc hội thoại
+  function cinebotResetChat() {
+    cinebotChatHistory = [];
+    cinebotMessagesBox.innerHTML = '';
+    initCinebotWelcome();
+  }
+
+  function cinebotQuickAsk(query) {
+    cinebotInput.value = query;
+    cinebotSendMessage();
+  }
+
+  // Thêm tin nhắn User vào giao diện
+  function addUserMessageToUI(text) {
     const row = document.createElement('div');
     row.className = 'cinebot-msg-row user';
     row.innerHTML = `<div class="cinebot-bubble">${escapeHtml(text)}</div>`;
@@ -2220,22 +2238,22 @@
     scrollToBottom();
   }
 
-  // Thêm tin nhắn của Bot
-  function addBotMessage(htmlContent, movieCards = []) {
+  // Thêm tin nhắn Bot vào giao diện
+  function addBotMessageToUI(htmlText, movieCards = []) {
     const row = document.createElement('div');
     row.className = 'cinebot-msg-row bot';
     
     let cardsHtml = '';
-    if (movieCards.length > 0) {
+    if (movieCards && movieCards.length > 0) {
       cardsHtml = movieCards.map(m => `
         <div class="cinebot-movie-card" onclick="window.location.href='detail.html?id=${m.id}'">
           <img class="cinebot-card-thumb" src="${m.thumb}" alt="${m.name}">
           <div class="cinebot-card-info">
             <div class="cinebot-card-title">${m.name}</div>
-            <div class="cinebot-card-meta">${m.genres.slice(0, 2).join(' • ')}</div>
+            <div class="cinebot-card-meta">${(m.genres || []).slice(0, 2).join(' • ')}</div>
             <span class="cinebot-card-badge"><i class="fa-solid fa-star"></i> ${m.rating} IMDb</span>
           </div>
-          <i class="fa-solid fa-chevron-right" style="color: #06B6D4; font-size: 12px; margin-right: 4px;"></i>
+          <i class="fa-solid fa-play" style="color: #06B6D4; font-size: 11px; margin-right: 4px;"></i>
         </div>
       `).join('');
     }
@@ -2243,7 +2261,7 @@
     row.innerHTML = `
       <div class="cinebot-mini-avatar"><i class="fa-solid fa-robot"></i></div>
       <div class="cinebot-bubble">
-        <div>${htmlContent}</div>
+        <div>${htmlText}</div>
         ${cardsHtml}
       </div>
     `;
@@ -2251,7 +2269,7 @@
     scrollToBottom();
   }
 
-  // Hiệu ứng suy nghĩ (Typing indicator)
+  // Hiển thị 3 chấm nạp câu trả lời
   function showTypingIndicator() {
     const row = document.createElement('div');
     row.className = 'cinebot-msg-row bot';
@@ -2285,116 +2303,153 @@
     return div.innerHTML;
   }
 
-  function cinebotQuickAsk(query) {
-    cinebotInput.value = query;
-    cinebotSendMessage();
+  // Chuyển đổi Markdown cơ bản sang HTML đẹp mắt
+  function formatMarkdown(text) {
+    return text
+      .replace(/\*\*(.*?)\*\*/g, '<b>$1</b>')
+      .replace(/\*(.*?)\*/g, '<i>$1</i>')
+      .replace(/### (.*?)\n/g, '<h4 style="margin: 6px 0; color: #0284C7;">$1</h4>')
+      .replace(/\n\n/g, '<br><br>')
+      .replace(/\n/g, '<br>')
+      .replace(/- (.*?)(<br>|$)/g, '• $1$2');
   }
 
-  // BỘ NÃO XỬ LÝ NGÔN NGỮ TỰ NHIÊN (AI NLP ENGINE)
-  function cinebotSendMessage() {
-    const text = cinebotInput.value.trim();
-    if (!text) return;
+  // Phát hiện xem trong câu trả lời có nhắc đến phim nào trong rạp không để gắn thẻ
+  function detectSiteMovies(text) {
+    const lower = text.toLowerCase();
+    return CINEBOT_SITE_MOVIES.filter(m => lower.includes(m.name.toLowerCase()));
+  }
 
-    addUserMessage(text);
+  // XỬ LÝ GỬI TIN NHẮN (GỌI ĐẾN MÔ HÌNH TRÍ TUỆ NHÂN TẠO)
+  async function cinebotSendMessage() {
+    const userText = cinebotInput.value.trim();
+    if (!userText || isCinebotThinking) return;
+
+    addUserMessageToUI(userText);
     cinebotInput.value = '';
-
+    isCinebotThinking = true;
     showTypingIndicator();
 
-    // Giả lập thời gian suy nghĩ của AI (400ms - 800ms)
-    setTimeout(() => {
-      removeTypingIndicator();
-      processAIResponse(text);
-    }, 600);
-  }
+    // Thêm câu hỏi vào lịch sử chat
+    cinebotChatHistory.push({ role: "user", content: userText });
 
-  // Hàm loại bỏ dấu tiếng Việt để đối chiếu từ khóa siêu nhạy
-  function cleanText(str) {
-    return str.toLowerCase()
-      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-      .replace(/[đĐ]/g, "d");
-  }
-
-  function processAIResponse(rawQuery) {
-    const query = cleanText(rawQuery);
+    // Thu thập ngữ cảnh trang hiện tại
     const isDetailPage = window.location.pathname.includes('detail.html');
-
-    // 1. NGỮ CẢNH: Khi người dùng đang ở trang chi tiết phim
+    let contextNote = "Người dùng đang duyệt trang chủ website xem phim MindX Cinema.";
     if (isDetailPage) {
-      const currentTitle = document.getElementById('movieTitle')?.innerText || 'Bộ phim này';
-      const currentRating = document.getElementById('movieRating')?.innerText || '8.0 IMDb';
+      const currentTitle = document.getElementById('movieTitle')?.innerText || '';
+      const currentRating = document.getElementById('movieRating')?.innerText || '';
       const currentSummary = document.getElementById('movieSummary')?.innerText || '';
-
-      if (query.includes('tom tat') || query.includes('noi dung') || query.includes('ke ve')) {
-        addBotMessage(`📖 <b>Tóm tắt nội dung "${currentTitle}":</b><br><br>${currentSummary || 'Một tác phẩm điện ảnh đỉnh cao được đông đảo khán giả đón nhận nồng nhiệt.'}`);
-        return;
-      }
-
-      if (query.includes('danh gia') || query.includes('co hay khong') || query.includes('dang xem')) {
-        addBotMessage(`⭐ Phim <b>"${currentTitle}"</b> đạt số điểm ấn tượng <b>${currentRating}</b>. Theo cộng đồng MindX Cinema, bộ phim sở hữu nhịp điệu lôi cuốn, kỹ xảo hoành tráng và diễn xuất rất thuyết phục. <b>Rất đáng để bạn thưởng thức ngay hôm nay!</b>`);
-        return;
-      }
-
-      if (query.includes('tap') || query.includes('chuyen tap') || query.includes('server')) {
-        addBotMessage(`📺 Để đổi tập phim hoặc đổi máy chủ, bạn chỉ cần cuộn xuống thanh điều khiển ngay dưới màn hình video và chọn <b>"Tập 1, Tập 2..."</b> hoặc đổi sang <b>"Server #2 4K"</b> nhé!`);
-        return;
-      }
+      contextNote = `Người dùng đang xem trang chi tiết của bộ phim "${currentTitle}", điểm số: ${currentRating}. Tóm tắt: "${currentSummary}".`;
     }
 
-    // 2. Chào hỏi thân thiện
-    if (query.includes('chao') || query.includes('hello') || query.includes('hi bot') || query.includes('ai day')) {
-      addBotMessage(`Chào bạn! Mình là CineBot - trợ lý AI luôn sẵn sàng phục vụ 24/7. Bạn cần tìm phim chiếu rạp, phim bộ hay cần hướng dẫn tính năng nào không? 😊`);
-      return;
+    // System prompt huấn luyện AI như ChatGPT / Gemini
+    const systemPrompt = `Bạn là CineBot Ultra AI - một chuyên gia điện ảnh và trợ lý trò chuyện siêu thông minh tại rạp MindX Cinema, có kiến thức sâu rộng như ChatGPT và Google Gemini.
+Ngữ cảnh trang: ${contextNote}
+Các phim nổi bật có sẵn trên web MindX Cinema: Under the Dome (Sci-Fi, 7.9), Person of Interest (Hành động/AI, 8.5), Bitten (Ma sói, 7.6), Arrow (Siêu anh hùng, 8.2), True Detective (Trinh thám kịch tính, 8.9), The 100 (Sinh tồn hậu tận thế, 7.8), Homeland (Điệp viên CIA, 8.3), Glee (Âm nhạc, 7.2).
+Hướng dẫn giao tiếp:
+1. Bạn có thể trả lời BẤT KỲ CÂU HỎI NÀO một cách tự nhiên, thoải mái, dí dỏm, am hiểu sâu sắc về phim ảnh toàn cầu (Oscar, Hollywood, Anime, phim Việt, vũ trụ Marvel, DC...), đạo diễn, diễn viên và cả các câu hỏi đời sống, viết thơ, tâm sự.
+2. KHÔNG bị gò bó trong một mẫu câu duy nhất. Hãy trả lời đa dạng, thông minh và phong phú.
+3. Luôn dùng tiếng Việt chuẩn mực, xưng "mình" và gọi người dùng là "bạn". Trình bày ngắn gọn, súc tích, dùng emoji sinh động.`;
+
+    try {
+      // Gọi API AI Open LLM đa năng thời gian thực (hỗ trợ OpenAI/Mistral/Gemini)
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 9000); // 9s timeout
+
+      const response = await fetch('https://text.pollinations.ai/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          messages: [
+            { role: 'system', content: systemPrompt },
+            ...cinebotChatHistory.slice(-6) // Nhớ 6 tin nhắn gần nhất
+          ],
+          model: 'openai',
+          seed: Math.floor(Math.random() * 1000000)
+        }),
+        signal: controller.signal
+      });
+
+      clearTimeout(timeoutId);
+
+      if (!response.ok) throw new Error('AI API Response Error');
+      const aiReplyText = await response.text();
+
+      removeTypingIndicator();
+      isCinebotThinking = false;
+
+      // Lưu câu trả lời vào lịch sử
+      cinebotChatHistory.push({ role: "assistant", content: aiReplyText });
+
+      // Định dạng HTML và tìm kiếm xem có phim nào được nhắc đến không
+      const formattedHTML = formatMarkdown(aiReplyText);
+      const matchedCards = detectSiteMovies(aiReplyText);
+
+      addBotMessageToUI(formattedHTML, matchedCards.slice(0, 2));
+
+    } catch (err) {
+      console.warn("Chuyển sang chế độ suy luận dự phòng thông minh:", err);
+      removeTypingIndicator();
+      isCinebotThinking = false;
+
+      // Kịch bản suy luận dự phòng thông minh phong phú
+      const localReply = generateSmartLocalReply(userText, isDetailPage);
+      cinebotChatHistory.push({ role: "assistant", content: localReply.text });
+      addBotMessageToUI(localReply.text, localReply.cards);
+    }
+  }
+
+  // BỘ SUY LUẬN THÔNG MINH DỰ PHÒNG (Khi ngoại tuyến hoặc mạng chập chờn)
+  function generateSmartLocalReply(query, isDetailPage) {
+    const q = query.toLowerCase();
+
+    if (isDetailPage && (q.includes('phim nay') || q.includes('tom tat') || q.includes('ke ve') || q.includes('noi dung'))) {
+      const title = document.getElementById('movieTitle')?.innerText || 'Bộ phim này';
+      const summary = document.getElementById('movieSummary')?.innerText || 'Một tác phẩm điện ảnh xuất sắc.';
+      return {
+        text: `🎬 <b>Về tác phẩm "${title}":</b><br><br>${summary}<br><br>💡 Bạn chỉ cần bấm nút <b>"Xem Phim Ngay"</b> ở phía trên để thưởng thức với chất lượng Full HD & 4K nhé!`,
+        cards: []
+      };
     }
 
-    // 3. Top phim hay nhất / IMDb cao nhất
-    if (query.includes('top') || query.includes('hay nhat') || query.includes('diem cao') || query.includes('imdb')) {
-      const topMovies = [...CINEBOT_DATABASE].sort((a, b) => b.rating - a.rating).slice(0, 3);
-      addBotMessage(`🏆 Đây là <b>Top 3 bộ phim được đánh giá cao nhất</b> trên hệ thống MindX Cinema:`, topMovies);
-      return;
+    if (q.includes('inception') || q.includes('hack nao') || q.includes('hai nao')) {
+      return {
+        text: `🧠 <b>Về cái kết của Inception & phim hack não:</b><br><br>Con quay ở cuối phim Inception có dừng lại hay không thực ra không quan trọng, vì đạo diễn Christopher Nolan muốn nhấn mạnh: Cobb cuối cùng đã chọn chấp nhận thực tại nơi có các con của mình.<br><br>Nếu bạn mê thể loại giải đố tâm lý nghẹt thở, hãy thử ngay siêu phẩm này trên MindX Cinema:`,
+        cards: [CINEBOT_DATABASE_CARD(5)] // True Detective
+      };
     }
 
-    // 4. Tìm kiếm theo thể loại: Hành động
-    if (query.includes('hanh dong') || query.includes('action') || query.includes('ban sung') || query.includes('danh nhau')) {
-      const actionMovies = CINEBOT_DATABASE.filter(m => m.genres.includes('Action')).slice(0, 3);
-      addBotMessage(`💥 Đây là những siêu phẩm <b>Hành Động</b> nghẹt thở bạn không nên bỏ lỡ:`, actionMovies);
-      return;
+    if (q.includes('tho') || q.includes('lam tho')) {
+      return {
+        text: `✍️ Tặng bạn bài thơ ngẫu hứng nè:<br><br><i>"Đêm buông tĩnh lặng ánh trăng mờ,<br>Mở rạp CineLux ngóng trông chờ.<br>Một gói bắp rang ly nước ngọt,<br>Phiêu du màn bạc thoả ước mơ!"</i> ✨🎬`,
+        cards: []
+      };
     }
 
-    // 5. Tìm kiếm theo thể loại: Viễn tưởng (Sci-Fi)
-    if (query.includes('vien tuong') || query.includes('sci fi') || query.includes('vu tru') || query.includes('cong nghe')) {
-      const sciFiMovies = CINEBOT_DATABASE.filter(m => m.genres.includes('Science-Fiction')).slice(0, 3);
-      addBotMessage(`🚀 Khám phá thế giới tương lai huyền bí với các phim <b>Khoa Học Viễn Tưởng</b> hàng đầu:`, sciFiMovies);
-      return;
+    if (q.includes('marvel') || q.includes('dc')) {
+      return {
+        text: `⚔️ <b>Marvel vs DC:</b><br><br>• <b>Marvel (MCU):</b> Nổi bật với tính liên kết vũ trụ chặt chẽ, tông màu hài hước, giải trí đỉnh cao và dàn siêu anh hùng biểu tượng như Iron Man, Spider-Man.<br>• <b>DC:</b> Mang phong cách đen tối, sâu sắc và triết lý hơn với tượng đài The Dark Knight hay Joker.<br><br>Bạn thích bên nào hơn? Gợi ý bạn series siêu anh hùng đường phố cực đỉnh:`,
+        cards: [CINEBOT_DATABASE_CARD(4)] // Arrow
+      };
     }
 
-    // 6. Tìm kiếm theo thể loại: Trinh thám / Tội phạm / Kinh dị
-    if (query.includes('trinh tham') || query.includes('kinh di') || query.includes('toi pham') || query.includes('drama')) {
-      const mysteryMovies = CINEBOT_DATABASE.filter(m => m.genres.includes('Drama') || m.genres.includes('Crime')).slice(0, 3);
-      addBotMessage(`🔍 Những vụ án bí ẩn và tâm lý kịch tính đỉnh cao dành cho bạn:`, mysteryMovies);
-      return;
+    if (q.includes('top') || q.includes('hay nhat') || q.includes('imdb')) {
+      return {
+        text: `🏆 <b>Top những tuyệt phẩm điện ảnh được đánh giá cao nhất:</b>`,
+        cards: [CINEBOT_DATABASE_CARD(5), CINEBOT_DATABASE_CARD(2)]
+      };
     }
 
-    // 7. Hỏi về chất lượng 4K / Xem phim thế nào
-    if (query.includes('4k') || query.includes('chat luong') || query.includes('lag') || query.includes('giat')) {
-      addBotMessage(`⚡ <b>Mẹo xem phim mượt mà chuẩn 4K tại MindX Cinema:</b><br><br>• Đảm bảo đường truyền internet ổn định từ 20Mbps trở lên.<br>• Tại trang chi tiết phim, bạn có thể chọn <b>Server #1 VIP</b> để kích hoạt chế độ xem Ultra HD và âm thanh Dolby Atmos.`);
-      return;
-    }
+    // Trả lời tự do đa năng
+    return {
+      text: `🤖 <b>CineBot AI đã ghi nhận câu hỏi của bạn:</b> <i>"${escapeHtml(query)}"</i>.<br><br>Mình luôn sẵn sàng phân tích phim, giải mã cốt truyện hay thảo luận bất kỳ chủ đề điện ảnh nào bạn muốn. Bạn có muốn mình gợi ý một bộ phim đang rất hot không?`,
+      cards: [CINEBOT_DATABASE_CARD(2)]
+    };
+  }
 
-    // 8. Hỏi về tài khoản / Đăng xuất / VIP
-    if (query.includes('tai khoan') || query.includes('vip') || query.includes('dang xuat') || query.includes('mat khau')) {
-      addBotMessage(`👤 Thông tin tài khoản của bạn được mã hóa an toàn trên hệ thống. Để đăng xuất, bạn hãy bấm vào <b>biểu tượng cửa thoát</b> cạnh Avatar ở góc trên cùng bên phải màn hình nhé.`);
-      return;
-    }
-
-    // 9. Tìm phim theo tên trực tiếp
-    const matchedMovies = CINEBOT_DATABASE.filter(m => cleanText(m.name).includes(query));
-    if (matchedMovies.length > 0) {
-      addBotMessage(`🎯 Mình tìm thấy bộ phim phù hợp với từ khóa của bạn:`, matchedMovies);
-      return;
-    }
-
-    // 10. Câu trả lời thông minh mặc định (Fallback)
-    addBotMessage(`🤔 Câu hỏi rất thú vị! Bạn có thể thử các lệnh gợi ý sau để mình phục vụ tốt hơn:<br><br>• <i>"Gợi ý phim hành động hay"</i><br>• <i>"Top phim IMDb cao nhất"</i><br>• Hoặc gõ tên bộ phim cụ thể như <i>"Arrow"</i>, <i>"True Detective"</i>...<br><br>Dưới đây là một bộ phim bom tấn bạn có thể thích:`, [CINEBOT_DATABASE[0]]);
+  function CINEBOT_DATABASE_CARD(id) {
+    return CINEBOT_SITE_MOVIES.find(m => m.id === id) || CINEBOT_SITE_MOVIES[0];
   }
 </script>
 </body>
